@@ -17,6 +17,7 @@
                 <a href="o-mnie.html">O mnie</a>
                 <a href="index.html" class="active">Materiały</a>
                 <a href="analizy.html">Analizy</a>
+                <a href="wyniki.html">Panel nauczyciela</a>
             </nav>
         </div>
     </header>
@@ -29,21 +30,429 @@
 
         <section class="card">
             <h2>14. Planimetria</h2>
-            <div class="formula">P = ½ · a · h</div>
+            <div class="formula">P = ½ · a · b · sin γ &nbsp;&nbsp;|&nbsp;&nbsp; P' = k² · P</div>
             <ul style="margin-top: 1rem; padding-left: 1.2rem;">
-                <li>Trójkąty, czworokąty, okręgi i koła.</li>
-                <li>Twierdzenie Pitagorasa: <code>a² + b² = c²</code></li>
+                <li>Kąty w okręgu i długość łuku, twierdzenie Talesa oraz podobieństwo figur.</li>
+                <li style="margin-top: 0.4rem;">Zadania otwarte oceniane etapami (kamienie milowe).</li>
             </ul>
         </section>
 
-        <section class="card intro-card">
-            <h3>Materiały autorskie</h3>
-            <div class="placeholder-box">
-                📝 Sekcja w przygotowaniu.
+        <!-- ======================================================= -->
+        <!-- QUIZ: PLANIMETRIA (5 ZAMKNIĘTYCH + 2 OTWARTE PO 4 PKT)  -->
+        <!-- ======================================================= -->
+        <section class="card" id="quiz-section" style="margin-top: 2rem; border: 2px solid #0284c7;">
+            
+            <!-- EKRAN 1: STARTOWY -->
+            <div id="quiz-start" style="text-align: center; padding: 1rem;">
+                <h2 style="color: #0284c7; margin-top: 0;">📝 Quiz sprawdzający: Planimetria</h2>
+                <p style="color: #334155; max-width: 620px; margin: 0.8rem auto; line-height: 1.6;">
+                    Zestaw zawiera 5 zadań zamkniętych oraz 2 zadania otwarte po 4 punkty (w każdym wpisujesz kolejne wyniki pośrednie — kamienie milowe zadania).
+                </p>
+
+                <div style="background: #f1f5f9; padding: 1rem; border-radius: 8px; max-width: 500px; margin: 1.2rem auto; text-align: left; font-size: 0.95rem; color: #0f172a;">
+                    <p style="margin: 0.3rem 0;">⏱️ <strong>Czas na rozwiązanie:</strong> 35 minut</p>
+                    <p style="margin: 0.3rem 0;">📊 <strong>Punktacja:</strong> 13 punktów (5×1 pkt zamknięte + 2×4 pkt otwarte po 4 etapy)</p>
+                    <p style="margin: 0.3rem 0;">✏️ <strong>Zapis:</strong> Ułamki dziesiętne możesz wpisywać z kropką lub przecinkiem (np. <code>2.25</code> lub <code>2,25</code>), a ułamki zwykłe np. <code>16/3</code>.</p>
+                </div>
+
+                <div style="background: #eff6ff; border-left: 4px solid #0284c7; padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; max-width: 500px; margin: 1.2rem auto; text-align: left; font-size: 0.95rem; color: #0f172a;">
+                    <p style="margin: 0 0 0.5rem 0; font-weight: 700; color: #0369a1;">📋 Plan działania przed startem:</p>
+                    <ol style="margin: 0; padding-left: 1.3rem; line-height: 1.6; color: #334155;">
+                        <li>Przygotuj <strong>czystą kartkę, długopis i tablicę wzorów CKE</strong>.</li>
+                        <li>Rysuj własne szkice pomocnicze i oznaczaj na nich dane z treści.</li>
+                        <li>W zadaniach otwartych uzupełniaj kolejne kroki po kolei — każdy to 1 pkt.</li>
+                        <li>Wpisz imię i nazwisko poniżej i kliknij start.</li>
+                    </ol>
+                </div>
+
+                <div style="margin: 1.5rem auto; max-width: 320px;">
+                    <label for="student-name" style="display: block; font-weight: 600; margin-bottom: 0.4rem; color: #0f172a;">Wpisz swoje imię i nazwisko:</label>
+                    <input type="text" id="student-name" placeholder="np. Michał Nowak" style="width: 100%; padding: 0.7rem; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; box-sizing: border-box;">
+                    <p id="name-error" style="color: #dc2626; font-size: 0.85rem; display: none; margin-top: 0.4rem;">Podaj imię i nazwisko przed rozpoczęciem!</p>
+                </div>
+
+                <button onclick="startQuiz()" style="background: #0284c7; color: white; border: none; padding: 0.8rem 2rem; font-size: 1.05rem; font-weight: 600; border-radius: 8px; cursor: pointer;">
+                    Rozpocznij quiz
+                </button>
             </div>
+
+            <!-- EKRAN 2: PYTANIA I TIMER -->
+            <div id="quiz-body" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: white; padding: 0.8rem 1.2rem; border-radius: 8px; margin-bottom: 1.5rem; position: sticky; top: 10px; z-index: 10;">
+                    <span id="display-student" style="font-weight: 600;">Uczeń: -</span>
+                    <span style="font-size: 1.1rem; font-weight: 700; color: #38bdf8;">⏱️ Pozostały czas: <span id="timer">35:00</span></span>
+                </div>
+
+                <div id="questions-container"></div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button onclick="finishQuiz()" style="background: #16a34a; color: white; border: none; padding: 0.9rem 2.2rem; font-size: 1.1rem; font-weight: 600; border-radius: 8px; cursor: pointer;">
+                        Zakończ i wyślij odpowiedzi
+                    </button>
+                </div>
+            </div>
+
+            <!-- EKRAN 3: PODSUMOWANIE -->
+            <div id="quiz-result" style="display: none; text-align: center; padding: 1.5rem;">
+                <h2 style="color: #0f172a; margin-top: 0;">Quiz zakończony!</h2>
+                <p id="result-score" style="font-size: 1.5rem; font-weight: 700; color: #0284c7; margin: 1rem 0;"></p>
+                <p id="save-status" style="color: #64748b; font-size: 0.95rem;">Zapisywanie wyniku...</p>
+                <div id="result-review" style="text-align: left; margin-top: 1.5rem;"></div>
+            </div>
+
         </section>
 
     </main>
+
+    <style>
+        .q-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.2rem; margin-bottom: 1.3rem; }
+        .q-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+        .q-badge { font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
+        .q-badge-open { background: #ede9fe; color: #5b21b6; }
+        .q-title { font-weight: 600; color: #0f172a; margin-bottom: 0.8rem; line-height: 1.55; }
+        .fig-wrap { text-align: center; background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.7rem; margin: 0.8rem 0 1rem; }
+        .opt-label { display: block; padding: 0.5rem 0.8rem; margin: 0.3rem 0; background: white; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+        .opt-label:hover { background: #e0f2fe; border-color: #38bdf8; }
+        .step-box { background: white; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 0.9rem; margin-top: 0.65rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .step-label { font-size: 0.95rem; color: #1e293b; flex: 1; min-width: 220px; }
+        .step-input { width: 120px; padding: 0.4rem 0.6rem; border: 2px solid #94a3b8; border-radius: 6px; font-size: 1rem; font-weight: 700; text-align: center; }
+        .u-frac { display: inline-block; text-align: center; vertical-align: middle; margin: 0 2px; }
+        .u-frac span:first-child { border-bottom: 1px solid currentColor; display: block; padding: 0 2px; line-height: 1.1; }
+        .u-frac span:last-child { display: block; padding: 0 2px; line-height: 1.1; }
+    </style>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbxtTXVCldY14bo9gzYRpexWPvauqlViFQBbZ0_GYrtyAhl5JXK9xFBg12fQ09k9mm4W/exec";
+        const frac = (n, d) => `<span class="u-frac"><span>${n}</span><span>${d}</span></span>`;
+
+        // 1. Zadanie 14.136: łuk AB = 1/5 okręgu, kąt wpisany ACB
+        const svgLuk15 = `
+            <svg width="175" height="175" viewBox="0 0 175 175">
+                <circle cx="88" cy="88" r="68" fill="none" stroke="#0f172a" stroke-width="2"/>
+                <path d="M 88 20 A 68 68 0 0 1 152.7 67" fill="none" stroke="#dc2626" stroke-width="4"/>
+                <line x1="88" y1="88" x2="88" y2="20" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="88" y1="88" x2="152.7" y2="67" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="88" y1="20" x2="35" y2="130" stroke="#0284c7" stroke-width="2"/>
+                <line x1="152.7" y1="67" x2="35" y2="130" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="88" cy="88" r="2.5" fill="#0f172a"/>
+                <text x="84" y="14" font-size="12" font-weight="bold">A</text>
+                <text x="158" y="69" font-size="12" font-weight="bold">B</text>
+                <text x="23" y="138" font-size="12" font-weight="bold">C</text>
+                <text x="93" y="92" font-size="12" font-weight="bold">S</text>
+                <text x="118" y="37" font-size="12" font-weight="bold" fill="#dc2626">1/5</text>
+            </svg>`;
+
+        // 2. Zadanie 14.156: proste równoległe k i l, przecięcie w O, |OA|=12, |OB|=6, |OC|=8
+        const svgProsteO = `
+            <svg width="235" height="150" viewBox="0 0 235 150">
+                <line x1="22" y1="26" x2="215" y2="26" stroke="#0f172a" stroke-width="2"/>
+                <line x1="22" y1="122" x2="215" y2="122" stroke="#0f172a" stroke-width="2"/>
+                <line x1="48" y1="135" x2="190" y2="13" stroke="#0284c7" stroke-width="2"/>
+                <line x1="52" y1="13" x2="185" y2="135" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="118" cy="74" r="3" fill="#0f172a"/>
+                <text x="125" y="72" font-size="13" font-weight="bold">O</text>
+                <text x="171" y="19" font-size="12" font-weight="bold">C</text>
+                <text x="60" y="19" font-size="12" font-weight="bold">D</text>
+                <text x="44" y="138" font-size="12" font-weight="bold">A</text>
+                <text x="181" y="138" font-size="12" font-weight="bold">B</text>
+                <text x="84" y="110" font-size="12" fill="#0369a1" font-weight="bold">12</text>
+                <text x="140" y="110" font-size="12" fill="#0369a1" font-weight="bold">6</text>
+                <text x="146" y="43" font-size="12" fill="#0369a1" font-weight="bold">8</text>
+            </svg>`;
+
+        // 3. Zadanie 14.159: ramiona kąta w A, równoległe k i l, |AB|=6, |BC|=4, |BD|=2
+        const svgTales14159 = `
+            <svg width="235" height="150" viewBox="0 0 235 150">
+                <line x1="22" y1="124" x2="220" y2="98" stroke="#0f172a" stroke-width="2"/>
+                <line x1="22" y1="124" x2="215" y2="20" stroke="#0f172a" stroke-width="2"/>
+                <line x1="118" y1="15" x2="132" y2="128" stroke="#0284c7" stroke-width="2"/>
+                <line x1="170" y1="10" x2="188" y2="130" stroke="#0284c7" stroke-width="2"/>
+                <text x="12" y="132" font-size="13" font-weight="bold">A</text>
+                <text x="118" y="121" font-size="12" font-weight="bold">B</text>
+                <text x="171" y="121" font-size="12" font-weight="bold">D</text>
+                <text x="106" y="66" font-size="12" font-weight="bold">C</text>
+                <text x="160" y="36" font-size="12" font-weight="bold">E</text>
+                <text x="66" y="130" font-size="12" font-weight="bold">6</text>
+                <text x="148" y="125" font-size="12" font-weight="bold">2</text>
+                <text x="139" y="55" font-size="12" font-weight="bold">4</text>
+            </svg>`;
+
+        // 4. Zadanie 14.144: trójkąt równoramienny ABC (4, 4, 3), punkt D na BC, ABC ~ BDA
+        const svgPodobienstwo14144 = `
+            <svg width="215" height="155" viewBox="0 0 215 155">
+                <polygon points="108,20 42,130 174,130" fill="rgba(2,132,199,0.08)" stroke="#0f172a" stroke-width="2"/>
+                <line x1="42" y1="130" x2="141" y2="75" stroke="#0284c7" stroke-width="2"/>
+                <text x="104" y="14" font-size="12" font-weight="bold">C</text>
+                <text x="28" y="138" font-size="12" font-weight="bold">A</text>
+                <text x="178" y="138" font-size="12" font-weight="bold">B</text>
+                <text x="147" y="75" font-size="12" font-weight="bold" fill="#0369a1">D</text>
+                <text x="62" y="72" font-size="12" font-weight="bold">4</text>
+                <text x="148" y="112" font-size="12" font-weight="bold">4</text>
+                <text x="102" y="145" font-size="12" font-weight="bold">3</text>
+            </svg>`;
+
+        // 5. Zadanie 14.130: romb ABCD, przekątna AC = 12 tworzy z AB kąt 30°
+        const svgRombAC30 = `
+            <svg width="230" height="150" viewBox="0 0 230 150">
+                <polygon points="65,125 185,125 165,25 45,25" fill="rgba(2,132,199,0.08)" stroke="#0f172a" stroke-width="2"/>
+                <line x1="65" y1="125" x2="165" y2="25" stroke="#0284c7" stroke-width="2"/>
+                <text x="52" y="135" font-size="12" font-weight="bold">A</text>
+                <text x="188" y="135" font-size="12" font-weight="bold">B</text>
+                <text x="168" y="20" font-size="12" font-weight="bold">C</text>
+                <text x="34" y="20" font-size="12" font-weight="bold">D</text>
+                <text x="115" y="68" font-size="12" font-weight="bold" fill="#0369a1">12</text>
+                <text x="89" y="119" font-size="12" font-weight="bold">30°</text>
+            </svg>`;
+
+        // 6. Zadanie otwarte 1 (14.56): |AB|=15, |AC|=12, cos α = 4/5, |BD|=2|AD|, |AE|=2|CE|
+        const svgOpen1456 = `
+            <svg width="245" height="145" viewBox="0 0 245 145">
+                <polygon points="30,118 215,118 78,22" fill="rgba(124,58,237,0.08)" stroke="#0f172a" stroke-width="2"/>
+                <polygon points="30,118 91.7,118 61.5,70" fill="rgba(124,58,237,0.24)" stroke="#7c3aed" stroke-width="2"/>
+                <text x="18" y="128" font-size="12" font-weight="bold">A</text>
+                <text x="218" y="128" font-size="12" font-weight="bold">B</text>
+                <text x="74" y="15" font-size="12" font-weight="bold">C</text>
+                <text x="88" y="132" font-size="12" font-weight="bold" fill="#5b21b6">D</text>
+                <text x="46" y="69" font-size="12" font-weight="bold" fill="#5b21b6">E</text>
+                <text x="148" y="112" font-size="12" font-weight="bold">15</text>
+                <text x="39" y="45" font-size="12" font-weight="bold">12</text>
+            </svg>`;
+
+        // 7. Zadanie otwarte 2 (14.141): trapez prostokątny ABCD, |AB|=7,5, |AC|=6
+        const svgOpen14141 = `
+            <svg width="245" height="145" viewBox="0 0 245 145">
+                <polygon points="35,118 205,118 148,35 35,35" fill="rgba(124,58,237,0.08)" stroke="#0f172a" stroke-width="2"/>
+                <line x1="35" y1="118" x2="148" y2="35" stroke="#0284c7" stroke-width="2"/>
+                <polyline points="35,105 48,105 48,118" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                <polyline points="35,48 48,48 48,35" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="23" y="127" font-size="12" font-weight="bold">A</text>
+                <text x="208" y="127" font-size="12" font-weight="bold">B</text>
+                <text x="151" y="30" font-size="12" font-weight="bold">C</text>
+                <text x="23" y="30" font-size="12" font-weight="bold">D</text>
+                <text x="112" y="133" font-size="12" font-weight="bold">7,5</text>
+                <text x="82" y="68" font-size="12" font-weight="bold" fill="#0369a1">6</text>
+            </svg>`;
+
+        const items = [
+            // 5 ZAMKNIĘTYCH (po 1 pkt)
+            {
+                id: 1, kind: "closed", pts: 1, tag: "Zadanie zamknięte · 1 pkt",
+                text: `1. Punkty A, B oraz C leżą na okręgu o środku w punkcie S. Długość łuku AB, na którym jest oparty kąt wpisany ACB, jest równa ${frac(1,5)} długości okręgu. Miara kąta ostrego ACB jest równa:`,
+                svg: svgLuk15,
+                options: [`18°`, `30°`, `36°`, `72°`],
+                correct: 2
+            },
+            {
+                id: 2, kind: "closed", pts: 1, tag: "Zadanie zamknięte · 1 pkt",
+                text: "2. Proste k oraz l są równoległe. Odcinki AC i BD przecinają się w punkcie O. Ponadto |OA| = 12, |OB| = 6 oraz |OC| = 8. Odcinek OD ma długość:",
+                svg: svgProsteO,
+                options: [`4`, `9`, `10`, `16`],
+                correct: 0
+            },
+            {
+                id: 3, kind: "closed", pts: 1, tag: "Zadanie zamknięte · 1 pkt",
+                text: "3. Ramiona kąta o wierzchołku A przecięto dwiema prostymi równoległymi k oraz l. Dane są |AB| = 6, |BC| = 4 oraz |BD| = 2. Odcinek DE ma długość:",
+                svg: svgTales14159,
+                options: [frac(8,3), frac(16,3), `6`, `8`],
+                correct: 1
+            },
+            {
+                id: 4, kind: "closed", pts: 1, tag: "Zadanie zamknięte · 1 pkt",
+                text: "4. W trójkącie równoramiennym ABC dane są |AC| = |BC| = 4 oraz |AB| = 3. Na boku BC wybrano punkt D tak, że trójkąty ABC i BDA są podobne. Odcinek BD ma długość:",
+                svg: svgPodobienstwo14144,
+                options: [`2`, `2,25`, `2,5`, `3`],
+                correct: 1
+            },
+            {
+                id: 5, kind: "closed", pts: 1, tag: "Zadanie zamknięte · 1 pkt",
+                text: "5. W rombie ABCD dłuższa przekątna AC ma długość 12 i tworzy z bokiem AB kąt o mierze 30°. Pole rombu ABCD jest równe:",
+                svg: svgRombAC30,
+                options: [`24`, `36`, `24√3`, `36√2`],
+                correct: 2
+            },
+
+            // 2 OTWARTE PO 4 PKT (po 4 kamienie milowe po 1 pkt)
+            {
+                id: 6, kind: "open", pts: 4, tag: "Zadanie otwarte · 4 pkt (4 etapy × 1 pkt)",
+                text: `6. W trójkącie ABC dane są długości boków |AB| = 15 i |AC| = 12 oraz cos α = ${frac(4,5)}, gdzie α = ∠BAC (kąt ostry). Na bokach AB i AC obrano punkty D oraz E tak, że |BD| = 2|AD| i |AE| = 2|CE|. Wpisz wyniki kolejnych kroków:`,
+                svg: svgOpen1456,
+                milestones: [
+                    { code: "6_k1", label: "Etap 1 (1 pkt): Oblicz sin α (np. 3/5 lub 0,6):", expected: [0.6] },
+                    { code: "6_k2", label: "Etap 2 (1 pkt): Oblicz pole całego trójkąta ABC:", expected: [54] },
+                    { code: "6_k3", label: "Etap 3 (1 pkt): Oblicz pole trójkąta ADE:", expected: [6] },
+                    { code: "6_k4", label: "Etap 4 (1 pkt): Oblicz pole czworokąta BCED:", expected: [48] }
+                ]
+            },
+            {
+                id: 7, kind: "open", pts: 4, tag: "Zadanie otwarte · 4 pkt (4 etapy × 1 pkt)",
+                text: "7. W trapezie prostokątnym ABCD (podstawy AB i CD, kąty proste przy A i D) dłuższa podstawa |AB| = 7,5. Krótsza przekątna |AC| = 6 dzieli trapez na dwa trójkąty prostokątne (kąt prosty przy C w trójkącie ABC). Wpisz wyniki kolejnych kroków:",
+                svg: svgOpen14141,
+                milestones: [
+                    { code: "7_k1", label: "Etap 1 (1 pkt): Oblicz długość przyprostokątnej |BC|:", expected: [4.5] },
+                    { code: "7_k2", label: "Etap 2 (1 pkt): Oblicz pole trójkąta ABC:", expected: [13.5] },
+                    { code: "7_k3", label: "Etap 3 (1 pkt): Oblicz wysokość trapezu |AD|:", expected: [3.6] },
+                    { code: "7_k4", label: "Etap 4 (1 pkt): Oblicz pole całego trapezu ABCD:", expected: [22.14] }
+                ]
+            }
+        ];
+
+        const TOTAL_POINTS = items.reduce((acc, it) => acc + it.pts, 0);
+        let studentName = "";
+        let timeLeft = 35 * 60;
+        let timerInterval = null;
+        let startTime = null;
+
+        function parseNum(raw) {
+            if (!raw) return NaN;
+            const clean = raw.trim().replace(",", ".");
+            if (clean.includes("/")) {
+                const parts = clean.split("/");
+                if (parts.length === 2) {
+                    const n = parseFloat(parts[0]);
+                    const d = parseFloat(parts[1]);
+                    if (!isNaN(n) && !isNaN(d) && d !== 0) return n / d;
+                }
+            }
+            return parseFloat(clean);
+        }
+
+        function startQuiz() {
+            const input = document.getElementById("student-name").value.trim();
+            if (input.length < 3) {
+                document.getElementById("name-error").style.display = "block";
+                return;
+            }
+            studentName = input;
+            document.getElementById("display-student").innerText = "Uczeń: " + studentName;
+            document.getElementById("quiz-start").style.display = "none";
+            document.getElementById("quiz-body").style.display = "block";
+
+            renderQuestions();
+            startTime = Date.now();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            timeLeft--;
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById("timer").innerText = `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+            if (timeLeft <= 0) {
+                finishQuiz();
+            }
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById("questions-container");
+            container.innerHTML = items.map(it => {
+                const badgeClass = it.kind === "open" ? "q-badge q-badge-open" : "q-badge";
+                let bodyHtml = "";
+
+                if (it.kind === "closed") {
+                    const letters = ["A", "B", "C", "D"];
+                    bodyHtml = it.options.map((opt, idx) => `
+                        <label class="opt-label">
+                            <input type="radio" name="q_${it.id}" value="${idx}"> <strong>${letters[idx]}.</strong> ${opt}
+                        </label>
+                    `).join("");
+                } else {
+                    bodyHtml = it.milestones.map(m => `
+                        <div class="step-box">
+                            <span class="step-label">${m.label}</span>
+                            <input type="text" id="m_${m.code}" class="step-input" placeholder="wynik">
+                        </div>
+                    `).join("");
+                }
+
+                return `
+                    <div class="q-box">
+                        <div class="q-header">
+                            <span class="${badgeClass}">${it.tag}</span>
+                        </div>
+                        <div class="q-title">${it.text}</div>
+                        <div class="fig-wrap">${it.svg}</div>
+                        ${bodyHtml}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            const elapsedSec = Math.round((Date.now() - startTime) / 1000);
+            const elapsedStr = `${Math.floor(elapsedSec / 60)} min ${elapsedSec % 60} sek`;
+
+            let score = 0;
+            let details = [];
+            let reviewHtml = "";
+
+            items.forEach(it => {
+                if (it.kind === "closed") {
+                    const checked = document.querySelector(`input[name="q_${it.id}"]:checked`);
+                    let userAns = "brak";
+                    let ok = false;
+                    if (checked) {
+                        const val = parseInt(checked.value);
+                        userAns = ["A", "B", "C", "D"][val];
+                        if (val === it.correct) {
+                            ok = true;
+                            score += it.pts;
+                        }
+                    }
+                    details.push(`Z${it.id}:${userAns}(${ok ? "1/1" : "0/1"})`);
+                    reviewHtml += `
+                        <div style="padding: 0.6rem; margin-bottom: 0.45rem; border-radius: 6px; background: ${ok ? "#dcfce7" : "#fee2e2"}; color: #0f172a;">
+                            <strong>Zadanie ${it.id} (zamknięte):</strong> odpowiedź <code>${userAns}</code> — ${ok ? "✅ +1 pkt" : "❌ 0 pkt"}
+                        </div>
+                    `;
+                } else {
+                    let taskPts = 0;
+                    let stepLogs = [];
+                    it.milestones.forEach(m => {
+                        const raw = document.getElementById(`m_${m.code}`).value.trim();
+                        const valNum = parseNum(raw);
+                        const isMatch = !isNaN(valNum) && m.expected.some(exp => Math.abs(valNum - exp) < 1e-4);
+
+                        if (isMatch) {
+                            taskPts += 1;
+                            score += 1;
+                        }
+                        stepLogs.push(`${m.code}:${raw || "brak"}(${isMatch ? "OK" : "X"})`);
+                    });
+                    details.push(`Z${it.id}[${stepLogs.join(";")}](${taskPts}/4)`);
+                    reviewHtml += `
+                        <div style="padding: 0.65rem; margin-bottom: 0.45rem; border-radius: 6px; background: ${taskPts === 4 ? "#dcfce7" : (taskPts > 0 ? "#fef9c3" : "#fee2e2")}; color: #0f172a;">
+                            <strong>Zadanie ${it.id} (otwarte):</strong> wynik <strong>${taskPts} / 4 pkt</strong> (${stepLogs.join(", ")})
+                        </div>
+                    `;
+                }
+            });
+
+            const pct = Math.round((score / TOTAL_POINTS) * 100);
+
+            document.getElementById("quiz-body").style.display = "none";
+            document.getElementById("quiz-result").style.display = "block";
+            document.getElementById("result-score").innerText = `Twój wynik: ${score} / ${TOTAL_POINTS} pkt (${pct}%)`;
+            document.getElementById("result-review").innerHTML = reviewHtml;
+
+            fetch(API_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    uczen: studentName,
+                    dzial: "Planimetria",
+                    wynik: `${score}/${TOTAL_POINTS} (${pct}%)`,
+                    czas: elapsedStr,
+                    szczegoly: details.join(" | ")
+                })
+            }).then(() => {
+                document.getElementById("save-status").innerText = "✅ Wynik został zapisany i przesłany do nauczyciela.";
+            }).catch(() => {
+                document.getElementById("save-status").innerText = "⚠️ Błąd połączenia z bazą wyników. Zrób zrzut ekranu.";
+            });
+        }
+    </script>
 
 </body>
 </html>

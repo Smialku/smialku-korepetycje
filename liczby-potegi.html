@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liczby i Potęgi – Śmiałku Korepetycje</title>
+    <title>Liczby. Potęgi i pierwiastki – Śmiałku Korepetycje</title>
     <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
@@ -17,6 +17,7 @@
                 <a href="o-mnie.html">O mnie</a>
                 <a href="index.html" class="active">Materiały</a>
                 <a href="analizy.html">Analizy</a>
+                <a href="wyniki.html">Panel nauczyciela</a>
             </nav>
         </div>
     </header>
@@ -27,28 +28,328 @@
             <a href="index.html" style="color: #38bdf8; text-decoration: none; font-weight: 600;">← Powrót do listy działów</a>
         </div>
 
+        <!-- ======================================================= -->
+        <!-- SEKCJA TEORII I WZORÓW                                  -->
+        <!-- ======================================================= -->
         <section class="card">
-            <h2>1. Liczby. Potęgi i Pierwiastki</h2>
-            <div class="formula">aⁿ · aᵐ = aⁿ⁺ᵐ &nbsp;&nbsp;|&nbsp;&nbsp; (aⁿ)ᵐ = aⁿᵐ</div>
-            <ul style="margin-top: 1rem; padding-left: 1.2rem;">
-                <li><strong>Działania na potęgach:</strong> mnożenie, dzielenie oraz potęgowanie potęgi.</li>
-                <li style="margin-top: 0.5rem;"><strong>Pierwiastki:</strong> <code>ⁿ√(a · b) = ⁿ√a · ⁿ√b</code></li>
-            </ul>
-        </section>
+            <h2>1. Liczby rzeczywiste – Potęgi i pierwiastki</h2>
+            <div class="formula">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup> &nbsp;&nbsp;|&nbsp;&nbsp; a<sup>-n</sup> = 1 / a<sup>n</sup> &nbsp;&nbsp;|&nbsp;&nbsp; a<sup>m/n</sup> = ⁿ√(a<sup>m</sup>)</div>
+            
+            <h3 style="color: #0369a1; margin-top: 1.4rem; margin-bottom: 0.6rem;">📐 Najważniejsze wzory z tablic CKE</h3>
+            <table class="theory-table">
+                <thead>
+                    <tr>
+                        <th>Działanie / Własność</th>
+                        <th>Wzór</th>
+                        <th>Szybki przykład</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mnożenie i dzielenie potęg o tej samej podstawie</td>
+                        <td><code>a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></code><br><code>a<sup>m</sup> : a<sup>n</sup> = a<sup>m-n</sup></code></td>
+                        <td><code>5<sup>-4</sup> : 5<sup>-12</sup> = 5<sup>-4 - (-12)</sup> = 5<sup>8</sup></code></td>
+                    </tr>
+                    <tr>
+                        <td>Potęgowanie potęgi</td>
+                        <td><code>(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></code></td>
+                        <td><code>(2<sup>3/2</sup>)<sup>1/2</sup> = 2<sup>3/4</sup></code></td>
+                    </tr>
+                    <tr>
+                        <td>Wykładnik ujemny (odwrotność)</td>
+                        <td><code>a<sup>-n</sup> = (1/a)<sup>n</sup></code></td>
+                        <td><code>(2/3)<sup>-2</sup> = (3/2)<sup>2</sup> = 9/4</code></td>
+                    </tr>
+                    <tr>
+                        <td>Wykładnik wymierny (pierwiastek)</td>
+                        <td><code>a<sup>m/n</sup> = ⁿ√(a<sup>m</sup>)</code> &nbsp;(dla <code>a ≥ 0</code>)</td>
+                        <td><code>8<sup>2/3</sup> = (³√8)<sup>2</sup> = 2<sup>2</sup> = 4</code></td>
+                    </tr>
+                    <tr>
+                        <td>Pierwiastek stopnia nieparzystego z liczby ujemnej</td>
+                        <td><code>³√(-a) = -³√a</code></td>
+                        <td><code>³√(-27) = -3</code></td>
+                    </tr>
+                    <tr>
+                        <td>Wzory skróconego mnożenia</td>
+                        <td><code>(a ± b)<sup>2</sup> = a<sup>2</sup> ± 2ab + b<sup>2</sup></code><br><code>a<sup>2</sup> - b<sup>2</sup> = (a - b)(a + b)</code></td>
+                        <td><code>(√5 - 2)(√5 + 2) = 5 - 4 = 1</code></td>
+                    </tr>
+                </tbody>
+            </table>
 
-        <section class="card">
-            <h2>Potęga o wykładniku wymiernym</h2>
-            <div class="formula-sm">a^(m/n) = ⁿ√(aᵐ)</div>
-        </section>
+            <!-- PRZYKŁAD 1: SPRZĘŻENIE -->
+            <div class="example-box">
+                <h4 style="margin: 0 0 0.5rem 0; color: #0369a1;">💡 Przykład 1: Usuwanie niewymierności przez sprzężenie</h4>
+                <p style="margin: 0 0 0.6rem 0;">Uprość wyrażenie: <strong><span class="u-frac"><span>6</span><span>3 - √3</span></span></strong></p>
+                <ol style="margin: 0; padding-left: 1.3rem; line-height: 1.75;">
+                    <li>Mnożymy licznik i mianownik przez wyrażenie sprzężone do mianownika (zmieniamy znak przy pierwiastku na przeciwny, czyli na <code>3 + √3</code>):<br>
+                        <span class="u-frac"><span>6</span><span>3 - √3</span></span> · <span class="u-frac"><span>3 + √3</span><span>3 + √3</span></span> = <span class="u-frac"><span>6(3 + √3)</span><span>(3 - √3)(3 + √3)</span></span>
+                    </li>
+                    <li>W mianowniku stosujemy wzór <code>(a - b)(a + b) = a<sup>2</sup> - b<sup>2</sup></code>:<br>
+                        <span class="u-frac"><span>6(3 + √3)</span><span>3<sup>2</sup> - (√3)<sup>2</sup></span></span> = <span class="u-frac"><span>6(3 + √3)</span><span>9 - 3</span></span> = <span class="u-frac"><span>6(3 + √3)</span><span>6</span></span>
+                    </li>
+                    <li>Skracamy <code>6</code> w liczniku i mianowniku i otrzymujemy wynik: <strong><code>3 + √3</code></strong>.</li>
+                </ol>
+            </div>
 
-        <section class="card intro-card">
-            <h3>Materiały autorskie</h3>
-            <div class="placeholder-box">
-                📝 Sekcja w przygotowaniu – wkrótce pojawią się autorskie zadania i przykłady.
+            <!-- PRZYKŁAD 2: POTĘGI I PIERWIASTKI -->
+            <div class="example-box" style="margin-top: 1rem; border-left-color: #7c3aed; background: #faf5ff;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #5b21b6;">💡 Przykład 2: Zamiana pierwiastków zagnieżdżonych na potęgi</h4>
+                <p style="margin: 0 0 0.6rem 0;">Zapisz w postaci jednej potęgi liczby 2: <strong><span class="u-frac"><span>√(8√2)</span><span>2<sup>-1</sup></span></span></strong></p>
+                <ol style="margin: 0; padding-left: 1.3rem; line-height: 1.75;">
+                    <li>Zapisujemy <code>8</code> jako <code>2<sup>3</sup></code> oraz wewnętrzny pierwiastek <code>√2</code> jako <code>2<sup>1/2</sup></code>:<br>
+                        <code>√(8√2) = (2<sup>3</sup> · 2<sup>1/2</sup>)<sup>1/2</sup></code>
+                    </li>
+                    <li>Dodajemy wykładniki wewnątrz nawiasu (<code>3 + 1/2 = 7/2</code>), a potem mnożymy wykładniki:<br>
+                        <code>(2<sup>7/2</sup>)<sup>1/2</sup> = 2<sup>7/4</sup></code>
+                    </li>
+                    <li>Dzielimy przez <code>2<sup>-1</sup></code> (odejmujemy wykładniki — uwaga na podwójny minus!):<br>
+                        <span class="u-frac"><span>2<sup>7/4</sup></span><span>2<sup>-1</sup></span></span> = <code>2<sup>7/4 - (-1)</sup> = 2<sup>7/4 + 1</sup> =</code> <strong><code>2<sup>11/4</sup></code></strong>.
+                    </li>
+                </ol>
             </div>
         </section>
 
+        <!-- ======================================================= -->
+        <!-- QUIZ: LICZBY. POTĘGI I PIERWIASTKI (8 ZADAŃ / 25 MIN)   -->
+        <!-- ======================================================= -->
+        <section class="card" id="quiz-section" style="margin-top: 2rem; border: 2px solid #0284c7;">
+            
+            <!-- EKRAN 1: STARTOWY -->
+            <div id="quiz-start" style="text-align: center; padding: 1rem;">
+                <h2 style="color: #0284c7; margin-top: 0;">📝 Quiz sprawdzający: Liczby, potęgi i pierwiastki</h2>
+                <p style="color: #334155; max-width: 600px; margin: 0.8rem auto; line-height: 1.6;">
+                    Zestaw obejmuje 8 zadań maturalnych — każde sprawdza inną własność potęg, pierwiastków, wzorów skróconego mnożenia lub notacji wykładniczej.
+                </p>
+
+                <div style="background: #f1f5f9; padding: 1rem; border-radius: 8px; max-width: 480px; margin: 1.2rem auto; text-align: left; font-size: 0.95rem; color: #0f172a;">
+                    <p style="margin: 0.3rem 0;">⏱️ <strong>Czas na rozwiązanie:</strong> 25 minut</p>
+                    <p style="margin: 0.3rem 0;">📊 <strong>Liczba zadań:</strong> 8 zadań zamkniętych (1 pkt każde)</p>
+                    <p style="margin: 0.3rem 0;">⚠️ <strong>Uwaga:</strong> Po upływie czasu quiz zakończy się automatycznie.</p>
+                </div>
+
+                <div style="background: #eff6ff; border-left: 4px solid #0284c7; padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; max-width: 480px; margin: 1.2rem auto; text-align: left; font-size: 0.95rem; color: #0f172a;">
+                    <p style="margin: 0 0 0.5rem 0; font-weight: 700; color: #0369a1;">📋 Plan działania przed startem:</p>
+                    <ol style="margin: 0; padding-left: 1.3rem; line-height: 1.6; color: #334155;">
+                        <li>Przeczytaj przykłady powyżej oraz przygotuj <strong>kartkę i długopis</strong>.</li>
+                        <li>Połóż obok <strong>Wybrane wzory matematyczne CKE</strong> (dział Liczby rzeczywiste).</li>
+                        <li>Nie zgaduj — rozpisuj każde przekształcenie krok po kroku na kartce.</li>
+                        <li>Wpisz imię i nazwisko poniżej i rozpocznij quiz.</li>
+                    </ol>
+                </div>
+
+                <div style="margin: 1.5rem auto; max-width: 320px;">
+                    <label for="student-name" style="display: block; font-weight: 600; margin-bottom: 0.4rem; color: #0f172a;">Wpisz swoje imię i nazwisko:</label>
+                    <input type="text" id="student-name" placeholder="np. Jan Kowalski" style="width: 100%; padding: 0.7rem; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; box-sizing: border-box;">
+                    <p id="name-error" style="color: #dc2626; font-size: 0.85rem; display: none; margin-top: 0.4rem;">Podaj imię i nazwisko przed rozpoczęciem!</p>
+                </div>
+
+                <button onclick="startQuiz()" style="background: #0284c7; color: white; border: none; padding: 0.8rem 2rem; font-size: 1.05rem; font-weight: 600; border-radius: 8px; cursor: pointer;">
+                    Rozpocznij quiz
+                </button>
+            </div>
+
+            <!-- EKRAN 2: PYTANIA I TIMER -->
+            <div id="quiz-body" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: white; padding: 0.8rem 1.2rem; border-radius: 8px; margin-bottom: 1.5rem; position: sticky; top: 10px; z-index: 10;">
+                    <span id="display-student" style="font-weight: 600;">Uczeń: -</span>
+                    <span style="font-size: 1.1rem; font-weight: 700; color: #38bdf8;">⏱️ Pozostały czas: <span id="timer">25:00</span></span>
+                </div>
+
+                <div id="questions-container"></div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button onclick="finishQuiz()" style="background: #16a34a; color: white; border: none; padding: 0.9rem 2.2rem; font-size: 1.1rem; font-weight: 600; border-radius: 8px; cursor: pointer;">
+                        Zakończ i wyślij odpowiedzi
+                    </button>
+                </div>
+            </div>
+
+            <!-- EKRAN 3: PODSUMOWANIE -->
+            <div id="quiz-result" style="display: none; text-align: center; padding: 1.5rem;">
+                <h2 style="color: #0f172a; margin-top: 0;">Quiz zakończony!</h2>
+                <p id="result-score" style="font-size: 1.5rem; font-weight: 700; color: #0284c7; margin: 1rem 0;"></p>
+                <p id="save-status" style="color: #64748b; font-size: 0.95rem;">Zapisywanie wyniku...</p>
+                <div id="result-review" style="text-align: left; margin-top: 1.5rem;"></div>
+            </div>
+
+        </section>
+
     </main>
+
+    <style>
+        .theory-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.93rem; }
+        .theory-table th, .theory-table td { border: 1px solid #cbd5e1; padding: 0.65rem 0.8rem; text-align: left; vertical-align: middle; }
+        .theory-table th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+        .theory-table tr:nth-child(even) { background: #f8fafc; }
+        .example-box { background: #f0f9ff; border-left: 4px solid #0284c7; padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; color: #0f172a; font-size: 0.95rem; }
+        .q-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.2rem; margin-bottom: 1.2rem; }
+        .q-title { font-weight: 600; color: #0f172a; margin-bottom: 0.8rem; line-height: 1.6; }
+        .opt-label { display: block; padding: 0.55rem 0.8rem; margin: 0.35rem 0; background: white; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+        .opt-label:hover { background: #e0f2fe; border-color: #38bdf8; }
+        .u-frac { display: inline-block; text-align: center; vertical-align: middle; margin: 0 3px; }
+        .u-frac span:first-child { border-bottom: 1px solid currentColor; display: block; padding: 0 3px; line-height: 1.15; }
+        .u-frac span:last-child { display: block; padding: 0 3px; line-height: 1.15; }
+    </style>
+
+    <script>
+        const API_URL = "WKLEJ_TUTAJ_LINK_Z_APPS_SCRIPT";
+        const frac = (n, d) => `<span class="u-frac"><span>${n}</span><span>${d}</span></span>`;
+
+        const questions = [
+            {
+                id: 1,
+                text: `1. Liczba ³√((-8)<sup>-1</sup>) · 16<sup>${frac(3,4)}</sup> jest równa:`,
+                options: [`-8`, `-4`, `2`, `4`],
+                correct: 1
+            },
+            {
+                id: 2,
+                text: `2. Ułamek ${frac("√5 + 2", "√5 - 2")} jest równy:`,
+                options: [`1`, `-1`, `7 + 4√5`, `9 + 4√5`],
+                correct: 3
+            },
+            {
+                id: 3,
+                text: `3. Liczba ${frac("5<sup>12</sup> + 5<sup>13</sup> + 5<sup>14</sup>", "5<sup>12</sup>")} jest równa:`,
+                options: [`30`, `31`, `5<sup>12</sup>`, `5<sup>27</sup>`],
+                correct: 1
+            },
+            {
+                id: 4,
+                text: `4. Liczba ${frac("25<sup>-2</sup>", "125<sup>-4</sup>")} jest równa:`,
+                options: [`5<sup>-16</sup>`, `5<sup>-2</sup>`, `5<sup>4</sup>`, `5<sup>8</sup>`],
+                correct: 3
+            },
+            {
+                id: 5,
+                text: `5. Liczba √(5√5) jest równa:`,
+                options: [`5<sup>${frac(1,4)}</sup>`, `5<sup>${frac(1,2)}</sup>`, `5<sup>${frac(3,4)}</sup>`, `5`],
+                correct: 2
+            },
+            {
+                id: 6,
+                text: `6. Liczba ³√24 + ³√192 jest równa:`,
+                options: [`6`, `3 · ³√6`, `6 · ³√3`, `6 · ³√6`],
+                correct: 2
+            },
+            {
+                id: 7,
+                text: `7. Liczba (1 + √5)<sup>2</sup> - (1 - √5)<sup>2</sup> jest równa:`,
+                options: [`0`, `-10`, `4√5`, `2 + 2√5`],
+                correct: 2
+            },
+            {
+                id: 8,
+                text: `8. Liczba naturalna n = 2<sup>14</sup> · 5<sup>15</sup> w zapisie dziesiętnym ma:`,
+                options: [`14 cyfr`, `15 cyfr`, `16 cyfr`, `30 cyfr`],
+                correct: 1
+            }
+        ];
+
+        let studentName = "";
+        let timeLeft = 25 * 60; // 25 minut
+        let timerInterval = null;
+        let startTime = null;
+
+        function startQuiz() {
+            const input = document.getElementById("student-name").value.trim();
+            if (input.length < 3) {
+                document.getElementById("name-error").style.display = "block";
+                return;
+            }
+            studentName = input;
+            document.getElementById("display-student").innerText = "Uczeń: " + studentName;
+            document.getElementById("quiz-start").style.display = "none";
+            document.getElementById("quiz-body").style.display = "block";
+
+            renderQuestions();
+            startTime = Date.now();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            timeLeft--;
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById("timer").innerText = `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+            if (timeLeft <= 0) {
+                finishQuiz();
+            }
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById("questions-container");
+            const letters = ["A", "B", "C", "D"];
+            container.innerHTML = questions.map(q => {
+                const opts = q.options.map((opt, idx) => `
+                    <label class="opt-label">
+                        <input type="radio" name="q_${q.id}" value="${idx}"> <strong>${letters[idx]}.</strong> ${opt}
+                    </label>
+                `).join("");
+
+                return `<div class="q-box"><div class="q-title">${q.text}</div>${opts}</div>`;
+            }).join("");
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            const elapsedSec = Math.round((Date.now() - startTime) / 1000);
+            const elapsedStr = `${Math.floor(elapsedSec / 60)} min ${elapsedSec % 60} sek`;
+
+            let score = 0;
+            let details = [];
+            let reviewHtml = "";
+            const letters = ["A", "B", "C", "D"];
+
+            questions.forEach(q => {
+                const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+                let userAns = "brak";
+                let isCorrect = false;
+
+                if (checked) {
+                    const val = parseInt(checked.value);
+                    userAns = letters[val];
+                    if (val === q.correct) {
+                        isCorrect = true;
+                        score++;
+                    }
+                }
+
+                details.push(`Z${q.id}:${userAns}(${isCorrect ? "OK" : "BŁĄD"})`);
+                reviewHtml += `
+                    <div style="padding: 0.6rem 0.8rem; margin-bottom: 0.45rem; border-radius: 6px; background: ${isCorrect ? "#dcfce7" : "#fee2e2"}; color: #0f172a;">
+                        <strong>Zadanie ${q.id}:</strong> Twoja odpowiedź: <code>${userAns}</code> — ${isCorrect ? "✅ Poprawnie" : "❌ Błędnie"}
+                    </div>
+                `;
+            });
+
+            const pct = Math.round((score / questions.length) * 100);
+
+            document.getElementById("quiz-body").style.display = "none";
+            document.getElementById("quiz-result").style.display = "block";
+            document.getElementById("result-score").innerText = `Twój wynik: ${score} / ${questions.length} pkt (${pct}%)`;
+            document.getElementById("result-review").innerHTML = reviewHtml;
+
+            fetch(API_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    uczen: studentName,
+                    dzial: "Liczby i potęgi",
+                    wynik: `${score}/${questions.length} (${pct}%)`,
+                    czas: elapsedStr,
+                    szczegoly: details.join(", ")
+                })
+            }).then(() => {
+                document.getElementById("save-status").innerText = "✅ Wynik został zapisany i przesłany do nauczyciela.";
+            }).catch(() => {
+                document.getElementById("save-status").innerText = "⚠️ Błąd połączenia z bazą wyników. Zrób zrzut ekranu.";
+            });
+        }
+    </script>
 
 </body>
 </html>

@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geometria Analityczna – Śmiałku Korepetycje</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 
@@ -12,38 +18,775 @@
         <div class="header-content">
             <h1>Śmiałku Korepetycje</h1>
             <p>Materiały dydaktyczne, platforma wiedzy i analizy danych</p>
-            
+
             <nav class="main-nav">
                 <a href="o-mnie.html">O mnie</a>
                 <a href="index.html" class="active">Materiały</a>
                 <a href="analizy.html">Analizy</a>
+                <a href="wyniki.html">Panel nauczyciela</a>
             </nav>
         </div>
     </header>
 
-    <main class="container-narrow">
+    <main class="container-study">
 
         <div style="margin-bottom: 1.5rem;">
-            <a href="index.html" style="color: #38bdf8; text-decoration: none; font-weight: 600;">← Powrót do listy działów</a>
+            <a href="index.html" style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 1.05rem;">← Powrót do listy działów</a>
         </div>
 
+        <!-- ======================================================= -->
+        <!-- SEKCJA 1: DŁUGOŚĆ ODCINKA                               -->
+        <!-- ======================================================= -->
         <section class="card">
-            <h2>16. Geometria Analityczna</h2>
-            <div class="formula">|AB| = √[(x₂ - x₁)² + (y₂ - y₁)²]</div>
-            <ul style="margin-top: 1rem; padding-left: 1.2rem;">
-                <li>Środek odcinka: <code>S = ((x₁ + x₂)/2, (y₁ + y₂)/2)</code></li>
-                <li>Równanie okręgu: <code>(x - a)² + (y - b)² = r²</code></li>
-            </ul>
-        </section>
+            <h2>1. Długość odcinka w układzie współrzędnych</h2>
+            <p>Odległość między dwoma punktami $A = (x_A, y_A)$ oraz $B = (x_B, y_B)$ obliczamy ze wzoru wynikającego wprost z twierdzenia Pitagorasa:</p>
 
-        <section class="card intro-card">
-            <h3>Materiały autorskie</h3>
-            <div class="placeholder-box">
-                📝 Sekcja w przygotowaniu.
+            <div class="formula">
+                $$|AB| = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$$
+            </div>
+
+            <div class="callout-tip">
+                <strong>💡 Wskazówka:</strong> Kolejność odejmowania współrzędnych nie ma znaczenia, ponieważ każdą różnicę podnosimy do kwadratu (zawsze otrzymamy liczbę nieujemną).
+            </div>
+
+            <div class="matemaks-example">
+                <div class="matemaks-header">Przykład 1.</div>
+                <p>Oblicz długość odcinka $AB$ o końcach $A = (-2, 4)$ oraz $B = (4, -4)$.</p>
+
+                <div class="matemaks-sol-label">Rozwiązanie:</div>
+                <p>Zaznaczmy oba punkty w układzie współrzędnych, aby zobaczyć trójkąt prostokątny pomocniczy:</p>
+
+                <div class="svg-frame">
+                    <p class="svg-frame-title">Odcinek AB w układzie współrzędnych</p>
+                    <svg viewBox="0 0 260 175" width="100%" height="170" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrow-1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+                            </marker>
+                        </defs>
+                        <!-- Osie układu -->
+                        <line x1="20" y1="88" x2="240" y2="88" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-1)"/>
+                        <line x1="95" y1="160" x2="95" y2="15" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-1)"/>
+                        <text x="233" y="103" font-size="11" fill="#64748b" font-weight="bold">x</text>
+                        <text x="82" y="23" font-size="11" fill="#64748b" font-weight="bold">y</text>
+
+                        <!-- Przyrosty (trójkąt prostokątny pomocniczy) -->
+                        <line x1="65" y1="38" x2="65" y2="138" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="1.2"/>
+                        <line x1="65" y1="138" x2="175" y2="138" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="1.2"/>
+                        <rect x="65" y="130" width="8" height="8" fill="none" stroke="#dc2626" stroke-width="1"/>
+
+                        <!-- Odcinek AB -->
+                        <line x1="65" y1="38" x2="175" y2="138" stroke="#2563eb" stroke-width="2.8"/>
+
+                        <!-- Punkty końcowe -->
+                        <circle cx="65" cy="38" r="4" fill="#dc2626"/>
+                        <text x="12" y="34" font-size="11" fill="#dc2626" font-weight="bold">A = (-2, 4)</text>
+
+                        <circle cx="175" cy="138" r="4" fill="#dc2626"/>
+                        <text x="183" y="143" font-size="11" fill="#dc2626" font-weight="bold">B = (4, -4)</text>
+                    </svg>
+                </div>
+
+                <p>Korzystamy ze wzoru na długość odcinka, podstawiając $x_A = -2$, $y_A = 4$ oraz $x_B = 4$, $y_B = -4$:</p>
+
+                <div class="matemaks-eq">
+                    $$|AB| = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$$
+                </div>
+                <div class="matemaks-eq">
+                    $$|AB| = \sqrt{(4 - (-2))^2 + (-4 - 4)^2}$$
+                </div>
+                <div class="matemaks-eq">
+                    $$|AB| = \sqrt{6^2 + (-8)^2}$$
+                </div>
+                <div class="matemaks-eq">
+                    $$|AB| = \sqrt{36 + 64}$$
+                </div>
+                <div class="matemaks-eq">
+                    $$|AB| = \sqrt{100} = 10$$
+                </div>
+
+                <p>Zatem długość odcinka $AB$ wynosi $10$.</p>
             </div>
         </section>
 
+        <!-- ======================================================= -->
+        <!-- SEKCJA 2: ŚRODEK ODCINKA                                -->
+        <!-- ======================================================= -->
+        <section class="card">
+            <h2>2. Środek odcinka</h2>
+            <p>Współrzędne środka $S = (x_S, y_S)$ odcinka o końcach $A = (x_A, y_A)$ oraz $B = (x_B, y_B)$ to średnie arytmetyczne odpowiednich współrzędnych:</p>
+
+            <div class="formula">
+                $$S = \left(\frac{x_A + x_B}{2},\; \frac{y_A + y_B}{2}\right)$$
+            </div>
+
+            <div class="matemaks-example">
+                <div class="matemaks-header">Przykład 2.</div>
+                <p>Punkt $S = (2, 7)$ jest środkiem odcinka $AB$, gdzie $A = (-1, 3)$. Wyznacz współrzędne punktu $B$.</p>
+
+                <div class="matemaks-sol-label">Rozwiązanie:</div>
+
+                <div class="svg-frame">
+                    <p class="svg-frame-title">Położenie punktów A, S oraz szukanego końca B</p>
+                    <svg viewBox="0 0 280 175" width="100%" height="170" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrow-2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+                            </marker>
+                        </defs>
+                        <!-- Osie -->
+                        <line x1="20" y1="145" x2="260" y2="145" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-2)"/>
+                        <line x1="80" y1="165" x2="80" y2="15" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-2)"/>
+                        <text x="252" y="159" font-size="11" fill="#64748b" font-weight="bold">x</text>
+                        <text x="67" y="23" font-size="11" fill="#64748b" font-weight="bold">y</text>
+
+                        <!-- Rzuty środka S -->
+                        <line x1="124" y1="75" x2="124" y2="145" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="1"/>
+                        <line x1="80" y1="75" x2="124" y2="75" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="1"/>
+
+                        <!-- Odcinek AB -->
+                        <line x1="58" y1="115" x2="190" y2="35" stroke="#2563eb" stroke-width="2.8"/>
+
+                        <!-- Punkty A, S, B -->
+                        <circle cx="58" cy="115" r="4" fill="#2563eb"/>
+                        <text x="12" y="112" font-size="11" fill="#2563eb" font-weight="bold">A(-1, 3)</text>
+
+                        <circle cx="124" cy="75" r="4.5" fill="#dc2626"/>
+                        <text x="132" y="83" font-size="11" fill="#dc2626" font-weight="bold">S = (2, 7)</text>
+
+                        <circle cx="190" cy="35" r="4" fill="#2563eb"/>
+                        <text x="196" y="34" font-size="11" fill="#2563eb" font-weight="bold">B(xᵦ, yᵦ)</text>
+                    </svg>
+                </div>
+
+                <p>Oznaczmy szukane współrzędne drugiego końca jako $B = (x_B, y_B)$. Podstawiamy dane do wzoru na pierwszą współrzędną środka:</p>
+
+                <div class="matemaks-eq">
+                    $$x_S = \frac{x_A + x_B}{2}$$
+                </div>
+                <div class="matemaks-eq">
+                    $$2 = \frac{-1 + x_B}{2} \quad \Big/\cdot 2$$
+                </div>
+                <div class="matemaks-eq">
+                    $$4 = -1 + x_B \quad \Rightarrow \quad x_B = 5$$
+                </div>
+
+                <p>Analogicznie obliczamy drugą współrzędną punktu $B$:</p>
+
+                <div class="matemaks-eq">
+                    $$y_S = \frac{y_A + y_B}{2}$$
+                </div>
+                <div class="matemaks-eq">
+                    $$7 = \frac{3 + y_B}{2} \quad \Big/\cdot 2$$
+                </div>
+                <div class="matemaks-eq">
+                    $$14 = 3 + y_B \quad \Rightarrow \quad y_B = 11$$
+                </div>
+
+                <p>Zatem szukany koniec odcinka ma współrzędne $B = (5, 11)$.</p>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SEKCJA 3: PROSTA W UKŁADZIE WSPÓŁRZĘDNYCH               -->
+        <!-- ======================================================= -->
+        <section class="card">
+            <h2>3. Prosta w układzie współrzędnych</h2>
+
+            <div class="grid-2-col">
+                <div class="sub-card" style="text-align: center;">
+                    <h3 style="color: #2563eb; margin-bottom: 0.4rem; font-size: 1.2rem; font-weight: bold;">Postać kierunkowa</h3>
+                    <div class="formula-sm">$$y = ax + b$$</div>
+                    <p style="margin: 0.6rem 0 0 0; font-size: 0.96rem;">
+                        <strong>$a$</strong> — współczynnik kierunkowy ($a = \operatorname{tg}\alpha$)<br>
+                        <strong>$b$</strong> — wyraz wolny (przecięcie z osią $Oy$ w punkcie $(0, b)$)
+                    </p>
+                </div>
+
+                <div class="sub-card" style="text-align: center;">
+                    <h3 style="color: #0284c7; margin-bottom: 0.4rem; font-size: 1.2rem; font-weight: bold;">Postać ogólna</h3>
+                    <div class="formula-sm">$$Ax + By + C = 0$$</div>
+                    <p style="margin: 0.6rem 0 0 0; font-size: 0.96rem;">
+                        Aby odczytać współczynniki $a$ i $b$ z postaci ogólnej, zawsze wyznaczamy $y$ (sprowadzamy do postaci kierunkowej).
+                    </p>
+                </div>
+            </div>
+
+            <div class="case-box" style="margin-top: 1.4rem;">
+                <p style="font-weight: 700; color: #0284c7; margin-bottom: 0.5rem;">Współczynnik kierunkowy prostej przechodzącej przez dwa punkty $A(x_A, y_A)$ i $B(x_B, y_B)$:</p>
+                <div class="formula-sm" style="margin: 0.6rem 0;">
+                    $$a = \frac{y_B - y_A}{x_B - x_A} \qquad (x_A \neq x_B)$$
+                </div>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.96rem;">Po wyliczeniu $a$ podstawiamy współrzędne jednego z punktów do równania $y = ax + b$, aby wyznaczyć wyraz wolny $b$.</p>
+            </div>
+
+            <p style="margin-top: 1.4rem; font-weight: 600;">Wzajemne położenie dwóch prostych: $k:\; y = a_1 x + b_1$ oraz $l:\; y = a_2 x + b_2$</p>
+
+            <div class="grid-2-col" style="margin-top: 0.8rem;">
+                <!-- Równoległe -->
+                <div class="case-box" style="text-align: center;">
+                    <h3 style="color: #2563eb; margin-bottom: 0.3rem; font-size: 1.15rem; font-weight: bold;">Proste równoległe ($k \parallel l$)</h3>
+                    <div class="formula-sm">$$a_1 = a_2$$</div>
+                    <svg viewBox="0 0 220 135" width="100%" height="130" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrow-3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+                            </marker>
+                        </defs>
+                        <line x1="15" y1="108" x2="205" y2="108" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-3)"/>
+                        <line x1="65" y1="125" x2="65" y2="12" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-3)"/>
+                        <line x1="30" y1="95" x2="175" y2="22" stroke="#2563eb" stroke-width="2.6"/>
+                        <line x1="55" y1="115" x2="200" y2="42" stroke="#0284c7" stroke-width="2.6"/>
+                    </svg>
+                    <p style="margin: 0.3rem 0 0 0; font-size: 0.94rem;">Identyczne współczynniki kierunkowe $a$ (ten sam kąt nachylenia).</p>
+                </div>
+
+                <!-- Prostopadłe -->
+                <div class="case-box case-box--red" style="text-align: center;">
+                    <h3 style="color: #dc2626; margin-bottom: 0.3rem; font-size: 1.15rem; font-weight: bold;">Proste prostopadłe ($k \perp l$)</h3>
+                    <div class="formula-sm" style="border-color: #fca5a5; background-color: rgba(239, 68, 68, 0.06);">$$a_1 \cdot a_2 = -1$$</div>
+                    <svg viewBox="0 0 220 135" width="100%" height="130" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrow-4" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+                            </marker>
+                        </defs>
+                        <line x1="15" y1="108" x2="205" y2="108" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-4)"/>
+                        <line x1="65" y1="125" x2="65" y2="12" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-4)"/>
+                        <line x1="35" y1="98" x2="185" y2="23" stroke="#2563eb" stroke-width="2.6"/>
+                        <line x1="85" y1="15" x2="135" y2="115" stroke="#dc2626" stroke-width="2.6"/>
+                        <!-- Znak kąta prostego w przecięciu (107, 62) -->
+                        <path d="M 116 57.5 L 120.5 66.5 L 111.5 71" fill="none" stroke="#64748b" stroke-width="1.2"/>
+                    </svg>
+                    <p style="margin: 0.3rem 0 0 0; font-size: 0.94rem;"><strong>Szybki trik:</strong> odwracasz ułamek $a_1$ i zmieniasz znak (np. $2 \rightarrow -\frac{1}{2}$).</p>
+                </div>
+            </div>
+
+            <div class="matemaks-example">
+                <div class="matemaks-header">Przykład 3.</div>
+                <p>Wyznacz równanie kierunkowe prostej przechodzącej przez punkty $A = (2, 1)$ oraz $B = (6, 9)$.</p>
+
+                <div class="matemaks-sol-label">Rozwiązanie:</div>
+                <p>Szukamy równania prostej w postaci $y = ax + b$. Najpierw obliczamy współczynnik kierunkowy $a$ ze wzoru dla dwóch punktów:</p>
+
+                <div class="matemaks-eq">
+                    $$a = \frac{y_B - y_A}{x_B - x_A} = \frac{9 - 1}{6 - 2} = \frac{8}{4} = 2$$
+                </div>
+
+                <p>Wzór prostej ma zatem postać $y = 2x + b$. Aby wyznaczyć wyraz wolny $b$, podstawiamy współrzędne punktu $A = (2, 1)$:</p>
+
+                <div class="matemaks-eq">
+                    $$1 = 2 \cdot 2 + b$$
+                </div>
+                <div class="matemaks-eq">
+                    $$1 = 4 + b \quad \Rightarrow \quad b = -3$$
+                </div>
+
+                <p>Szukana prosta ma równanie:</p>
+                <div class="matemaks-eq">
+                    $$y = 2x - 3$$
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SEKCJA 4: RÓWNANIE OKRĘGU                               -->
+        <!-- ======================================================= -->
+        <section class="card">
+            <h2>4. Równanie okręgu</h2>
+            <p>Równanie okręgu o środku w punkcie $S = (a, b)$ i promieniu $r > 0$ ma postać:</p>
+
+            <div class="formula">
+                $$(x - a)^2 + (y - b)^2 = r^2$$
+            </div>
+
+            <div class="callout-box">
+                <ul style="margin: 0; padding-left: 1.3rem;">
+                    <li><strong>Środek okręgu $S = (a, b)$:</strong> Tak samo jak przy postaci kanonicznej paraboli — przy odczytywaniu współrzędnych środka z nawiasów <strong>zmieniamy znaki</strong> na przeciwne.</li>
+                    <li style="margin-top: 0.4rem;"><strong>Promień okręgu $r$:</strong> Po prawej stronie równania stoi kwadrat promienia ($r^2$), więc aby uzyskać $r$, należy tę liczbę spierwiastkować.</li>
+                </ul>
+            </div>
+
+            <div class="matemaks-example">
+                <div class="matemaks-header">Przykład 4.</div>
+                <p>Odczytaj współrzędne środka $S$ oraz długość promienia $r$ okręgu opisanego równaniem $(x + 3)^2 + (y - 4)^2 = 20$.</p>
+
+                <div class="matemaks-sol-label">Rozwiązanie:</div>
+                <p>Zapisujemy pierwszy nawias z minusem, aby dopasować go bezpośrednio do wzoru $(x - a)^2 + (y - b)^2 = r^2$:</p>
+
+                <div class="matemaks-eq">
+                    $$(x - (-3))^2 + (y - 4)^2 = 20$$
+                </div>
+
+                <p>Stąd odczytujemy współrzędne środka okręgu oraz kwadrat promienia:</p>
+
+                <div class="matemaks-eq">
+                    $$a = -3, \quad b = 4 \quad \Rightarrow \quad S = (-3, 4)$$
+                </div>
+                <div class="matemaks-eq">
+                    $$r^2 = 20 \quad \Rightarrow \quad r = \sqrt{20} = \sqrt{4 \cdot 5} = 2\sqrt{5}$$
+                </div>
+
+                <div class="svg-frame">
+                    <p class="svg-frame-title">Okrąg o środku S = (-3, 4) i promieniu r = 2√5</p>
+                    <svg viewBox="0 0 280 185" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrow-5" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+                            </marker>
+                        </defs>
+                        <!-- Osie układu (początek (0,0) w punkcie (165, 130)) -->
+                        <line x1="20" y1="130" x2="260" y2="130" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-5)"/>
+                        <line x1="165" y1="175" x2="165" y2="15" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-5)"/>
+                        <text x="252" y="144" font-size="11" fill="#64748b" font-weight="bold">x</text>
+                        <text x="172" y="23" font-size="11" fill="#64748b" font-weight="bold">y</text>
+
+                        <!-- Okrąg -->
+                        <circle cx="129" cy="82" r="54" fill="rgba(37, 99, 235, 0.06)" stroke="#2563eb" stroke-width="2.6"/>
+
+                        <!-- Rzuty środka na osie -->
+                        <line x1="129" y1="82" x2="129" y2="130" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="1"/>
+                        <line x1="129" y1="82" x2="165" y2="82" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="1"/>
+
+                        <!-- Promień r -->
+                        <line x1="129" y1="82" x2="172" y2="50" stroke="#dc2626" stroke-width="2"/>
+                        <text x="150" y="75" font-size="11" fill="#dc2626" font-weight="bold">r = 2√5</text>
+
+                        <!-- Środek S -->
+                        <circle cx="129" cy="82" r="4" fill="#dc2626"/>
+                        <text x="80" y="76" font-size="11" fill="#dc2626" font-weight="bold">S(-3, 4)</text>
+
+                        <!-- Podpisy na osiach -->
+                        <text x="122" y="144" font-size="11" fill="#dc2626" font-weight="bold">-3</text>
+                        <text x="171" y="86" font-size="11" fill="#dc2626" font-weight="bold">4</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SEKCJA 5: SYMETRIE I PRZESUNIĘCIE O WEKTOR              -->
+        <!-- ======================================================= -->
+        <section class="card">
+            <h2>5. Symetrie w układzie i przesunięcie o wektor</h2>
+            <p style="margin-bottom: 1rem;">Przekształcenia punktu $P = (x, y)$ w układzie współrzędnych:</p>
+
+            <div class="grid-2-col">
+                <div class="sub-card">
+                    <h3 style="color: #2563eb; margin-bottom: 0.4rem; font-size: 1.15rem; font-weight: bold;">Symetria względem osi $Ox$</h3>
+                    <div class="formula-sm">$$P(x, y) \longrightarrow P'(x, -y)$$</div>
+                    <p style="margin: 0.5rem 0 0 0; font-size: 0.96rem;">Współrzędna $x$ zostaje bez zmian, znak zmienia $y$.</p>
+                </div>
+
+                <div class="sub-card">
+                    <h3 style="color: #0284c7; margin-bottom: 0.4rem; font-size: 1.15rem; font-weight: bold;">Symetria względem osi $Oy$</h3>
+                    <div class="formula-sm">$$P(x, y) \longrightarrow P'(-x, y)$$</div>
+                    <p style="margin: 0.5rem 0 0 0; font-size: 0.96rem;">Współrzędna $y$ zostaje bez zmian, znak zmienia $x$.</p>
+                </div>
+
+                <div class="sub-card">
+                    <h3 style="color: #dc2626; margin-bottom: 0.4rem; font-size: 1.15rem; font-weight: bold;">Symetria względem $(0, 0)$</h3>
+                    <div class="formula-sm" style="border-color: #fca5a5; background-color: rgba(239, 68, 68, 0.06);">$$P(x, y) \longrightarrow P'(-x, -y)$$</div>
+                    <p style="margin: 0.5rem 0 0 0; font-size: 0.96rem;">Odbicie względem początku układu zmienia oba znaki.</p>
+                </div>
+
+                <div class="sub-card">
+                    <h3 style="color: #16a34a; margin-bottom: 0.4rem; font-size: 1.15rem; font-weight: bold;">Przesunięcie o wektor $\vec{u} = [p, q]$</h3>
+                    <div class="formula-sm" style="border-color: #86efac; background-color: rgba(22, 163, 74, 0.06);">$$P(x, y) \longrightarrow P'(x + p,\; y + q)$$</div>
+                    <p style="margin: 0.5rem 0 0 0; font-size: 0.96rem;">Dodajemy $p$ do pierwszej współrzędnej oraz $q$ do drugiej.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- QUIZ: GEOMETRIA ANALITYCZNA (5 ZAMKNIĘTYCH + 2 OTWARTE) -->
+        <!-- ======================================================= -->
+        <section class="card" id="quiz-section" style="margin-top: 2rem; border: 2px solid #0284c7;">
+
+            <!-- EKRAN 1: STARTOWY -->
+            <div id="quiz-start" style="text-align: center; padding: 1rem;">
+                <h2 style="color: #0284c7; margin-top: 0;">📝 Quiz sprawdzający: Geometria analityczna</h2>
+                <p style="color: #334155; max-width: 640px; margin: 0.8rem auto; line-height: 1.6;">
+                    Zestaw zawiera 5 zadań zamkniętych CKE oraz 2 zadania otwarte po 4 punkty (w każdym wpisujesz kolejne wyniki pośrednie — kamienie milowe zadania), dokładnie na poziomie matury podstawowej.
+                </p>
+
+                <div style="background: #f1f5f9; padding: 1rem 1.2rem; border-radius: 8px; max-width: 520px; margin: 1.2rem auto; text-align: left; font-size: 0.95rem; color: #0f172a;">
+                    <p style="margin: 0.3rem 0;">⏱️ <strong>Czas na rozwiązanie:</strong> 35 minut</p>
+                    <p style="margin: 0.3rem 0;">📊 <strong>Punktacja:</strong> 13 punktów (5×1 pkt zamknięte + 2×4 pkt otwarte po 4 etapy)</p>
+                    <p style="margin: 0.3rem 0;">✏️ <strong>Zapis:</strong> W zadaniach otwartych wpisuj otrzymane liczby (całkowite lub ułamki, np. <code>-1/2</code>, <code>0,5</code>).</p>
+                </div>
+
+                <div style="background: #eff6ff; border-left: 4px solid #0284c7; padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; max-width: 540px; margin: 1.2rem auto; text-align: left; font-size: 0.95rem; color: #0f172a;">
+                    <p style="margin: 0 0 0.5rem 0; font-weight: 700; color: #0369a1;">📋 Plan działania przed startem:</p>
+                    <ol style="margin: 0; padding-left: 1.3rem; line-height: 1.6; color: #334155;">
+                        <li>Przygotuj <strong>czystą kartkę, długopis i tablicę wzorów CKE</strong>.</li>
+                        <li>W zadaniach złożonych rozpisuj każdy krok na kartce — zwracaj uwagę na znaki i ułamki.</li>
+                        <li>W zadaniach otwartych uzupełniaj kolejne etapy po kolei — każdy to 1 pkt.</li>
+                        <li>Wpisz swoje imię i nazwisko poniżej i kliknij start.</li>
+                    </ol>
+                </div>
+
+                <div style="margin: 1.5rem auto; max-width: 320px;">
+                    <label for="student-name" style="display: block; font-weight: 600; margin-bottom: 0.4rem; color: #0f172a;">Wpisz swoje imię i nazwisko:</label>
+                    <input type="text" id="student-name" placeholder="np. Jan Kowalski" style="width: 100%; padding: 0.7rem; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; box-sizing: border-box;">
+                    <p id="name-error" style="color: #dc2626; font-size: 0.85rem; display: none; margin-top: 0.4rem;">Podaj imię i nazwisko przed rozpoczęciem!</p>
+                </div>
+
+                <button onclick="startQuiz()" style="background: #0284c7; color: white; border: none; padding: 0.85rem 2.2rem; font-size: 1.05rem; font-weight: 600; border-radius: 8px; cursor: pointer;">
+                    Rozpocznij quiz
+                </button>
+            </div>
+
+            <!-- EKRAN 2: PYTANIA I TIMER -->
+            <div id="quiz-body" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: white; padding: 0.85rem 1.2rem; border-radius: 8px; margin-bottom: 1.5rem; position: sticky; top: 10px; z-index: 10;">
+                    <span id="display-student" style="font-weight: 600;">Uczeń: -</span>
+                    <span style="font-size: 1.1rem; font-weight: 700; color: #38bdf8;">⏱️ Pozostały czas: <span id="timer">35:00</span></span>
+                </div>
+
+                <div id="questions-container"></div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button onclick="finishQuiz()" style="background: #16a34a; color: white; border: none; padding: 0.9rem 2.2rem; font-size: 1.1rem; font-weight: 600; border-radius: 8px; cursor: pointer;">
+                        Zakończ i wyślij odpowiedzi
+                    </button>
+                </div>
+            </div>
+
+            <!-- EKRAN 3: PODSUMOWANIE -->
+            <div id="quiz-result" style="display: none; text-align: center; padding: 1.5rem;">
+                <h2 style="color: #0f172a; margin-top: 0;">Quiz zakończony!</h2>
+                <p id="result-score" style="font-size: 1.5rem; font-weight: 700; color: #0284c7; margin: 1rem 0;"></p>
+                <p id="save-status" style="color: #64748b; font-size: 0.95rem;">Zapisywanie wyniku...</p>
+                <div id="result-review" style="text-align: left; margin-top: 1.5rem;"></div>
+            </div>
+
+        </section>
+
     </main>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbxtTXVCldY14bo9gzYRpexWPvauqlViFQBbZ0_GYrtyAhl5JXK9xFBg12fQ09k9mm4W/exec";
+
+        // Szkice SVG w jednolitej palecie (#2563eb / #dc2626 / #94a3b8)
+        const svgSymOx = `
+            <svg viewBox="0 0 230 140" width="230" height="140" xmlns="http://www.w3.org/2000/svg">
+                <line x1="15" y1="70" x2="215" y2="70" stroke="#94a3b8" stroke-width="1.6"/>
+                <line x1="115" y1="130" x2="115" y2="10" stroke="#94a3b8" stroke-width="1.6"/>
+                <text x="206" y="62" font-size="11" fill="#64748b" font-weight="bold">Ox</text>
+                <line x1="50" y1="45" x2="170" y2="25" stroke="#2563eb" stroke-width="2.5"/>
+                <circle cx="110" cy="35" r="3.5" fill="#dc2626"/>
+                <text x="116" y="31" font-size="11" fill="#dc2626" font-weight="bold">S</text>
+                <line x1="50" y1="95" x2="170" y2="115" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4,3"/>
+                <circle cx="110" cy="105" r="3.5" fill="#dc2626"/>
+                <text x="116" y="116" font-size="11" fill="#dc2626" font-weight="bold">S'</text>
+                <line x1="110" y1="35" x2="110" y2="105" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="1"/>
+            </svg>`;
+
+        const svgKwadratPrzekatna = `
+            <svg viewBox="0 0 190 140" width="190" height="140" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,25 140,25 140,115 50,115" fill="rgba(37, 99, 235, 0.06)" stroke="#2563eb" stroke-width="2.4"/>
+                <line x1="50" y1="25" x2="140" y2="115" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>
+                <circle cx="50" cy="25" r="3.5" fill="#dc2626"/>
+                <text x="35" y="22" font-size="12" fill="#dc2626" font-weight="bold">A</text>
+                <text x="145" y="22" font-size="12" fill="#2563eb" font-weight="bold">B</text>
+                <circle cx="140" cy="115" r="3.5" fill="#dc2626"/>
+                <text x="145" y="123" font-size="12" fill="#dc2626" font-weight="bold">C</text>
+                <text x="35" y="123" font-size="12" fill="#2563eb" font-weight="bold">D</text>
+            </svg>`;
+
+        const svgOkregTrojkat = `
+            <svg viewBox="0 0 185 150" width="185" height="150" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="92" cy="75" r="56" fill="rgba(37, 99, 235, 0.04)" stroke="#2563eb" stroke-width="2.2"/>
+                <line x1="36" y1="75" x2="148" y2="75" stroke="#2563eb" stroke-width="2.4"/>
+                <line x1="36" y1="75" x2="122" y2="27" stroke="#2563eb" stroke-width="2"/>
+                <line x1="148" y1="75" x2="122" y2="27" stroke="#2563eb" stroke-width="2"/>
+                <circle cx="92" cy="75" r="3.8" fill="#dc2626"/>
+                <text x="88" y="91" font-size="11" fill="#dc2626" font-weight="bold">S</text>
+                <text x="22" y="79" font-size="12" fill="#0f172a" font-weight="bold">A</text>
+                <text x="153" y="79" font-size="12" fill="#0f172a" font-weight="bold">B</text>
+                <text x="124" y="22" font-size="12" fill="#0f172a" font-weight="bold">C (90°)</text>
+            </svg>`;
+
+        const svgSymetralna = `
+            <svg viewBox="0 0 210 140" width="210" height="140" xmlns="http://www.w3.org/2000/svg">
+                <line x1="35" y1="95" x2="175" y2="45" stroke="#2563eb" stroke-width="2.5"/>
+                <line x1="78" y1="15" x2="132" y2="128" stroke="#dc2626" stroke-width="2.4"/>
+                <circle cx="35" cy="95" r="3.5" fill="#2563eb"/>
+                <text x="15" y="102" font-size="12" fill="#2563eb" font-weight="bold">A</text>
+                <circle cx="175" cy="45" r="3.5" fill="#2563eb"/>
+                <text x="181" y="45" font-size="12" fill="#2563eb" font-weight="bold">B</text>
+                <text x="135" y="122" font-size="11" fill="#dc2626" font-weight="bold">y = ax + 1</text>
+            </svg>`;
+
+        const svgWysokosc = `
+            <svg viewBox="0 0 220 145" width="220" height="145" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="35,118 185,55 128,25" fill="rgba(37, 99, 235, 0.06)" stroke="#2563eb" stroke-width="2.4"/>
+                <line x1="128" y1="25" x2="147" y2="71" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>
+                <circle cx="35" cy="118" r="3.5" fill="#2563eb"/>
+                <text x="18" y="128" font-size="11" fill="#2563eb" font-weight="bold">A(2, 11)</text>
+                <circle cx="185" cy="55" r="3.5" fill="#2563eb"/>
+                <text x="168" y="46" font-size="11" fill="#2563eb" font-weight="bold">B(8, 23)</text>
+                <circle cx="128" cy="25" r="3.5" fill="#dc2626"/>
+                <text x="132" y="21" font-size="11" fill="#dc2626" font-weight="bold">C(6, 14)</text>
+                <circle cx="147" cy="71" r="3.8" fill="#dc2626"/>
+                <text x="153" y="83" font-size="11" fill="#dc2626" font-weight="bold">D</text>
+            </svg>`;
+
+        const svgRownoleglobok = `
+            <svg viewBox="0 0 235 145" width="235" height="145" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="35,115 145,115 190,32 80,32" fill="rgba(37, 99, 235, 0.06)" stroke="#2563eb" stroke-width="2.4"/>
+                <line x1="145" y1="115" x2="210" y2="115" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3"/>
+                <line x1="190" y1="32" x2="190" y2="115" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>
+                <polyline points="180,115 180,105 190,105" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+                <text x="16" y="127" font-size="11" fill="#2563eb" font-weight="bold">A(-1,-5)</text>
+                <text x="133" y="131" font-size="11" fill="#2563eb" font-weight="bold">B(3,-1)</text>
+                <text x="188" y="26" font-size="11" fill="#dc2626" font-weight="bold">C(2,4)</text>
+                <text x="64" y="26" font-size="11" fill="#2563eb" font-weight="bold">D</text>
+                <circle cx="190" cy="115" r="3.5" fill="#dc2626"/>
+                <text x="195" y="128" font-size="11" fill="#dc2626" font-weight="bold">H</text>
+            </svg>`;
+
+        const items = [
+            // 5 ZAMKNIĘTYCH CKE PODSTAWA (po 1 pkt)
+            {
+                id: 1, kind: "closed", pts: 1, tag: "Zadanie zamknięte · 1 pkt",
+                text: "1. Punkty $A = (-21, 11)$ oraz $B = (3, 17)$ są końcami odcinka $AB$. Odcinek $A'B'$ jest obrazem odcinka $AB$ w symetrii względem osi $Ox$. Środek odcinka $A'B'$ ma współrzędne:",
+                svg: svgSymOx,
+                options: [`$(-9, 14)$`, `$(9, -14)$`, `$(-9, -14)$`, `$(-12, -3)$`],
+                correct: 2,
+                hint: `$(-9, -14)$`
+            },
+            {
+                id: 2, kind: "closed", pts: 1, tag: "Zadanie zamknięte · 1 pkt",
+                text: "2. Punkty $A = (-1, 3)$ oraz $C = (-5, 5)$ są przeciwległymi wierzchołkami kwadratu $ABCD$. Pole tego kwadratu jest równe:",
+                svg: svgKwadratPrzekatna,
+                options: [`$5$`, `$10$`, `$2\\sqrt{5}$`, `$20$`],
+                correct: 1,
+                hint: `$10$`
+            },
+            {
+                id: 3, kind: "closed", pts: 1, tag: "Zadanie zamknięte · 1 pkt",
+                text: "3. Punkty $A = (80, -1)$ oraz $B = (-6, -19)$ są wierzchołkami trójkąta prostokątnego $ABC$ o kącie prostym przy wierzchołku $C$. Środek okręgu opisanego na tym trójkącie ma współrzędne:",
+                svg: svgOkregTrojkat,
+                options: [`$(37, -10)$`, `$(43, 9)$`, `$(37, 10)$`, `$(40, -10)$`],
+                correct: 0,
+                hint: `$(37, -10)$`
+            },
+            {
+                id: 4, kind: "closed", pts: 1, tag: "Zadanie zamknięte · 1 pkt",
+                text: "4. Prosta o równaniu $y = ax + 1$ jest symetralną odcinka $AB$, gdzie $A = (-3, 2)$ i $B = (1, 4)$. Współczynnik $a$ jest równy:",
+                svg: svgSymetralna,
+                options: [`$-\\frac{1}{2}$`, `$\\frac{1}{2}$`, `$2$`, `$-2$`],
+                correct: 3,
+                hint: `$-2$`
+            },
+            {
+                id: 5, kind: "closed", pts: 1, tag: "Zadanie zamknięte · 1 pkt",
+                text: "5. Ile punktów wspólnych ma okrąg o równaniu $(x + 2)^2 + (y - 3)^2 = 4$ z osiami układu współrzędnych?",
+                svg: "",
+                options: [`$0$`, `$1$`, `$2$`, `$4$`],
+                correct: 1,
+                hint: `$1$`
+            },
+
+            // 2 OTWARTE CKE PODSTAWA PO 4 PKT (4 kamienie milowe po 1 pkt)
+            {
+                id: 6, kind: "open", pts: 4, tag: "Zadanie otwarte · 4 pkt (4 etapy × 1 pkt)",
+                text: "6. Punkty $A = (2, 11)$, $B = (8, 23)$, $C = (6, 14)$ są wierzchołkami trójkąta $ABC$. Wysokość trójkąta poprowadzona z wierzchołka $C$ przecina prostą $AB$ w punkcie $D$. Oblicz współrzędne punktu $D$, wypełniając kolejne etapy:",
+                svg: svgWysokosc,
+                milestones: [
+                    { code: "6_k1", label: "Etap 1 (1 pkt): Współczynnik kierunkowy $a$ prostej przechodzącej przez punkty $A$ i $B$:", expected: [2], hint: "2" },
+                    { code: "6_k2", label: "Etap 2 (1 pkt): Wyraz wolny $b$ prostej zawierającej wysokość $CD$ ($y = a_{CD}x + b$):", expected: [17], hint: "17" },
+                    { code: "6_k3", label: "Etap 3 (1 pkt): Pierwsza współrzędna $x_D$ punktu przecięcia $D$:", expected: [4], hint: "4" },
+                    { code: "6_k4", label: "Etap 4 (1 pkt): Druga współrzędna $y_D$ punktu przecięcia $D$:", expected: [15], hint: "15" }
+                ]
+            },
+            {
+                id: 7, kind: "open", pts: 4, tag: "Zadanie otwarte · 4 pkt (4 etapy × 1 pkt)",
+                text: "7. Punkty $A = (-1, -5)$, $B = (3, -1)$ oraz $C = (2, 4)$ są kolejnymi wierzchołkami równoległoboku $ABCD$. Oblicz pole tego równoległoboku, wpisując kolejne wielkości pośrednie:",
+                svg: svgRownoleglobok,
+                milestones: [
+                    { code: "7_k1", label: "Etap 1 (1 pkt): Współczynnik kierunkowy $a$ prostej zawierającej bok $AB$:", expected: [1], hint: "1" },
+                    { code: "7_k2", label: "Etap 2 (1 pkt): Wyraz wolny $b$ prostej zawierającej wysokość $CH$ opuszczoną z $C$ na prostą $AB$:", expected: [6], hint: "6" },
+                    { code: "7_k3", label: "Etap 3 (1 pkt): Pierwsza współrzędna $x_H$ spodka wysokości $H$ (przecięcia $CH$ z prostą $AB$):", expected: [5], hint: "5" },
+                    { code: "7_k4", label: "Etap 4 (1 pkt): Pole równoległoboku $ABCD$:", expected: [24], hint: "24" }
+                ]
+            }
+        ];
+
+        const TOTAL_POINTS = items.reduce((acc, it) => acc + it.pts, 0);
+        let studentName = "";
+        let timeLeft = 35 * 60;
+        let timerInterval = null;
+        let startTime = null;
+
+        function parseNum(raw) {
+            if (!raw) return NaN;
+            const clean = raw.trim().replace(",", ".").replace(/\s+/g, "").replace("−", "-");
+            if (clean.includes("/")) {
+                const parts = clean.split("/");
+                if (parts.length === 2) {
+                    const n = parseFloat(parts[0]);
+                    const d = parseFloat(parts[1]);
+                    if (!isNaN(n) && !isNaN(d) && d !== 0) return n / d;
+                }
+            }
+            return parseFloat(clean);
+        }
+
+        function startQuiz() {
+            const input = document.getElementById("student-name").value.trim();
+            if (input.length < 3) {
+                document.getElementById("name-error").style.display = "block";
+                return;
+            }
+            studentName = input;
+            document.getElementById("display-student").innerText = "Uczeń: " + studentName;
+            document.getElementById("quiz-start").style.display = "none";
+            document.getElementById("quiz-body").style.display = "block";
+
+            renderQuestions();
+            startTime = Date.now();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            timeLeft--;
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById("timer").innerText = `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+            if (timeLeft <= 0) {
+                finishQuiz();
+            }
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById("questions-container");
+            container.innerHTML = items.map(it => {
+                const badgeClass = it.kind === "open" ? "q-badge q-badge-open" : "q-badge";
+                let bodyHtml = "";
+
+                if (it.kind === "closed") {
+                    const letters = ["A", "B", "C", "D"];
+                    bodyHtml = it.options.map((opt, idx) => `
+                        <label class="opt-label">
+                            <input type="radio" name="q_${it.id}" value="${idx}"> <strong>${letters[idx]}.</strong> ${opt}
+                        </label>
+                    `).join("");
+                } else {
+                    bodyHtml = it.milestones.map(m => `
+                        <div class="step-box">
+                            <span class="step-label">${m.label}</span>
+                            <input type="text" id="m_${m.code}" class="step-input" placeholder="wynik">
+                        </div>
+                    `).join("");
+                }
+
+                return `
+                    <div class="q-box">
+                        <div class="q-header">
+                            <span class="${badgeClass}">${it.tag}</span>
+                        </div>
+                        <div class="q-title">${it.text}</div>
+                        ${it.svg ? `<div class="fig-wrap">${it.svg}</div>` : ""}
+                        ${bodyHtml}
+                    </div>
+                `;
+            }).join("");
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([container]);
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            const elapsedSec = Math.round((Date.now() - startTime) / 1000);
+            const elapsedStr = `${Math.floor(elapsedSec / 60)} min ${elapsedSec % 60} sek`;
+
+            let score = 0;
+            let details = [];
+            let reviewHtml = "";
+            const letters = ["A", "B", "C", "D"];
+
+            items.forEach(it => {
+                if (it.kind === "closed") {
+                    const checked = document.querySelector(`input[name="q_${it.id}"]:checked`);
+                    let userAns = "brak";
+                    let ok = false;
+                    if (checked) {
+                        const val = parseInt(checked.value);
+                        userAns = letters[val];
+                        if (val === it.correct) {
+                            ok = true;
+                            score += it.pts;
+                        }
+                    }
+                    details.push(`Z${it.id}:${userAns}(${ok ? "1/1" : "0/1"})`);
+                    reviewHtml += `
+                        <div style="padding: 0.65rem 0.85rem; margin-bottom: 0.5rem; border-radius: 6px; background: ${ok ? "#dcfce7" : "#fee2e2"}; color: #0f172a;">
+                            <strong>Zadanie ${it.id} (zamknięte):</strong> Twoja odpowiedź: <code>${userAns}</code> — ${ok ? "✅ +1 pkt" : `❌ 0 pkt (poprawna: ${letters[it.correct]}. ${it.hint})`}
+                        </div>
+                    `;
+                } else {
+                    let taskPts = 0;
+                    let stepLogs = [];
+                    let stepHints = [];
+                    it.milestones.forEach(m => {
+                        const raw = document.getElementById(`m_${m.code}`).value.trim();
+                        const valNum = parseNum(raw);
+                        const isMatch = !isNaN(valNum) && m.expected.some(exp => Math.abs(valNum - exp) < 1e-4);
+
+                        if (isMatch) {
+                            taskPts += 1;
+                            score += 1;
+                        }
+                        stepLogs.push(`${m.code}:${raw || "brak"}(${isMatch ? "OK" : "X"})`);
+                        if (!isMatch) {
+                            stepHints.push(`${m.code} → ${m.hint}`);
+                        }
+                    });
+                    details.push(`Z${it.id}[${stepLogs.join(";")}](${taskPts}/4)`);
+                    reviewHtml += `
+                        <div style="padding: 0.7rem 0.85rem; margin-bottom: 0.5rem; border-radius: 6px; background: ${taskPts === 4 ? "#dcfce7" : (taskPts > 0 ? "#fef9c3" : "#fee2e2")}; color: #0f172a;">
+                            <strong>Zadanie ${it.id} (otwarte):</strong> wynik <strong>${taskPts} / 4 pkt</strong> (${stepLogs.join(", ")})
+                            ${stepHints.length > 0 ? `<div style="margin-top: 0.35rem; font-size: 0.9rem; color: #334155;">Poprawne wartości: ${stepHints.join(" | ")}</div>` : ""}
+                        </div>
+                    `;
+                }
+            });
+
+            const pct = Math.round((score / TOTAL_POINTS) * 100);
+
+            document.getElementById("quiz-body").style.display = "none";
+            document.getElementById("quiz-result").style.display = "block";
+            document.getElementById("result-score").innerText = `Twój wynik: ${score} / ${TOTAL_POINTS} pkt (${pct}%)`;
+            const reviewEl = document.getElementById("result-review");
+            reviewEl.innerHTML = reviewHtml;
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([reviewEl]);
+            }
+
+            fetch(API_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    uczen: studentName,
+                    dzial: "Geometria analityczna",
+                    wynik: `${score}/${TOTAL_POINTS} (${pct}%)`,
+                    czas: elapsedStr,
+                    szczegoly: details.join(" | ")
+                })
+            }).then(() => {
+                document.getElementById("save-status").innerText = "✅ Wynik został zapisany i przesłany do nauczyciela.";
+            }).catch(() => {
+                document.getElementById("save-status").innerText = "⚠️ Błąd połączenia z bazą wyników. Zrób zrzut ekranu.";
+            });
+        }
+    </script>
 
 </body>
 </html>
